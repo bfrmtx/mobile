@@ -86,7 +86,7 @@ print_header("Job List");
     <div class="w3-row w3-padding-32">
       <div class="w3-full w3-container">
         <h2 class="w3-text-deep-orange">Job History</h2>
-        <h3><a href="index.php" class="w3-text-black">Back to Jobs</a></h3>
+        <a href="index.php" class="w3-button w3-black w3-round" style="font-size:1.1em;padding:8px 24px;">Back to Jobs</a>
 
         <form method="post" action="jobs.php" class="w3-card w3-white w3-round" style="margin:12px 0;padding:12px;">
           <input type="hidden" name="sender" value="joblist" />

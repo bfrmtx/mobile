@@ -47,7 +47,8 @@ unset($_SESSION['detect_sensors_reload_seconds']);
       <div class="w3-row w3-padding-32">
         <div class="w3-full w3-container">
           <h2 class="w3-text-deep-orange">Channels</h2>
-          <h3><a href="index.php" class="w3-text-black">Back to Jobs</a> &Leftrightarrow; <a href="status.php" class="w3-text-black">to Status</a></h3>
+          <a href="index.php" class="w3-button w3-black w3-round" style="font-size:1.1em;padding:8px 24px;">Back to Jobs</a>
+          <a href="status.php" class="w3-button w3-black w3-round" style="font-size:1.1em;padding:8px 24px;">to Status</a>
         </div>
       </div>
 

@@ -3,7 +3,7 @@
 const PREP_TIME = 30;        //!< seconds the system needs to prepare for a job. time between jobs must be at least this long 
 const MIN_JOB_DURATION = 8;  //!< seconds the system runs a job at least. 
 const GRID = 64;             //!< seconds   n * GRID after 1970-01-01 00:00:00 UTC is a raster or grid to safely start a job
-const DB_TIMEOUT = 2;        //!< seconds to wait for a database query to complete before timing out
+const DB_TIMEOUT = 10;       //!< seconds to wait for a database query to complete before timing out
 
 trait global_vars {
 
@@ -74,6 +74,7 @@ trait global_vars {
     4,
     8
   ];
+  // ADU-11e SWITCHES CHOPPER ON FOR 1024 (because it is the lowest sampling rate)
   protected array $sampling_rates_adu_11e = [      //!< shared hard-coded sample rate for ADU-11e
     131072,
     65536,
@@ -84,6 +85,7 @@ trait global_vars {
     2048,
     1024
   ];
+  // ADU-10e SWITCHES CHOPPER ON FOR 512 - that is the CLASSIC behavior for old ADUs
   protected array $sampling_rates_adu_10e = [      //!< shared hard-coded sample rate selector values for electric and magnetic field sensors for ADU-10e, which has a different set of sampling rates
     4096,
     2048,

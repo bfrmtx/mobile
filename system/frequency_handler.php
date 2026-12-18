@@ -357,14 +357,14 @@ class frequency_handler extends job_time {
   }
 
   /**
-   * @brief Generate a single-line sampling rate control with a status link to its right.
-   * @return string HTML code for the sampling rate drop-down plus status link.
+   * @brief Generate a single-line sampling rate control between the Channels and Status buttons.
+   * @return string HTML for the sampling rate drop-down and navigation.
    */
   public function sampling_rate_drop_down_plus_link(): string {
     $html = '<span style="display:inline-flex;align-items:center;gap:14px;white-space:nowrap;">';
-    $html .= '<a href="channels.php" class="w3-text-black">ChannelsPage</a>';
+    $html .= '<a href="channels.php" class="w3-button w3-black w3-round" style="font-size:1.1em;padding:8px 16px;">ChannelsPage</a>';
     $html .= $this->sampling_rate_drop_down();
-    $html .= '<a href="status.php" class="w3-text-black">StatusPage</a>';
+    $html .= '<a href="status.php" class="w3-button w3-black w3-round" style="font-size:1.1em;padding:8px 16px;">StatusPage</a>';
     $html .= '</span>';
     return $html;
   }

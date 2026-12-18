@@ -53,8 +53,8 @@ class adu_status {
   private int     $batt_state;                    //!< battery state of the ADU 0 = low, 2 = fair, 3 good
   private float   $batt_voltage_1;                //!< battery voltage for battery 1; red = 10, orange >= 11.5 green >= 12.8 V
   private float   $batt_voltage_2;                //!< battery voltage for battery 2; red = 10, orange >= 11.5 green >= 12.8 V
-  private float   $temperature_system;            //!< system temperature of the ADU deg Celcius 
-  private float   $temperature_sensor;            //!< sensor temperature of the ADU deg Celcius
+  private float   $temperature_system;            //!< system temperature of the ADU deg Celsius 
+  private float   $temperature_sensor;            //!< sensor temperature of the ADU deg Celsius
   private int     $free_disk_space_mb_sd;         //!< free disk space on SD card in MB
   private int     $free_disk_space_mb_usb;        //!< free disk space on USB drive in MB
   private int     $selftest_status;               //!< self test status 0 = not run, 1 = pass, 2 = fail
@@ -198,15 +198,19 @@ class recording_status {
     return $this->time_to_next_job;
   }
 
+  public function get_remaining_job_time(): int {
+    return $this->remaining_job_time;
+  }
+
   public function get_recording_status_html(): string {
     $html = '<div class="w3-container w3-padding-16">';
     $html .= '<h3 class="w3-text-deep-orange">Recording Status</h3>';
     $html .= 'Sampling Rate: ' . $this->sampling_rate . ' Hz<br>';
     $html .= 'Buffer Size: ' . $this->buffer_size . '<br>';
     $html .= 'Number of Buffers: ' . $this->num_buffers . '<br>';
-    $html .= 'Used Channels: ' . $this->used_channels . '<br>';
     $html .= 'Remaining Job Time: ' . seconds_to_hh_mm_ss($this->remaining_job_time) . '<br>';
     $html .= 'Time to Next Job: ' . seconds_to_hh_mm_ss($this->time_to_next_job) . '<br>';
+    $html .= 'Used Channels: ' . $this->used_channels . '<br>';
     $html .= 'Target Directory: ' . $this->target_directory . '<br>';
     $html .= '</div>';
     return $html;

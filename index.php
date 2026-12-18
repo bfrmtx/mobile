@@ -63,7 +63,7 @@ print_header("JOBs");
         <table style="width:95%;border:1px solid black;border-collapse:collapse;border-spacing:5px;">
           <tr>
             <td align="center">
-              <h3 class="w3-text-deep-orange"> <?php echo $job->sampling_rate_drop_down_plus_link(); ?></h3>
+              <h4 class="w3-text-deep-orange"> <?php echo $job->sampling_rate_drop_down_plus_link(); ?></h4>
             </td>
           </tr>
         </table>
@@ -144,7 +144,7 @@ print_header("JOBs");
               <h3 class="w3-text-deep-orange"><strong>Subjobs&nbsp;&nbsp;</strong></h3>
             </td>
             <td>
-              <h3><?php echo $job->subjob_status(); ?></h3>
+              <?php echo $job->subjob_status_as_buttons(); ?>
             </td>
           </tr>
         </table>
@@ -231,7 +231,15 @@ print_header("JOBs");
     </div>
   </div>
   <div class="w3-half w3-container w3-padding-16">
-    <h3 class="w3-text-deep-orange">Status&nbsp;&nbsp;</h3>
+    <a href="status.php" class="w3-button w3-black w3-round">Status</a>
+    <a href="index.php" class="w3-button w3-border w3-round refresh-clock" title="Refresh clock settings" aria-label="Refresh clock settings">
+      <span class="icon-blue" aria-hidden="true">
+        <?php if (readfile(ICONS_DIR . 'wait_start.svg') === false): ?>
+          Refresh clock
+        <?php endif; ?>
+      </span>
+    </a>
+    <a href="jobs.php" class="w3-button w3-black w3-round" style="font-size:1.1em;padding:8px 24px;">JobList</a>
     <h3 class="w3-text-deep-orange">TimeZone&nbsp;&nbsp;</h3>
     <h3><?php echo $job->timezone_and_dst_form(); ?></h3>
   </div>

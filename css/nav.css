@@ -183,6 +183,13 @@ a {
   stroke-linejoin: round;
 }
 
+.refresh-clock .icon-blue svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  fill: navy;
+}
+
 /*! status icons bar floated right inside header */
 .topnav_adu .status-icons-bar {
   float: right;

@@ -309,5 +309,16 @@ class job extends adu {
     return '<a href="subjob.php" class="w3-text-black">' . htmlspecialchars($status_text, ENT_QUOTES, 'UTF-8') . '</a>';
   }
 
+  public function subjob_status_as_buttons() {
+    $status_text = 'not scheduled';
+    if ($this->is_filter()) {
+      $status_text = 'filter job';
+    } else if ($this->is_shot()) {
+      $status_text = 'shot job';
+    }
+    return '<a href="subjob.php" class="w3-button w3-black">' . htmlspecialchars($status_text, ENT_QUOTES, 'UTF-8') . " &nbsp; (pwr)" . '</a>';
+  }
+
+
   // equals, not_equals, less_than, greater_than, intersects are inherited from job_time
 } // end job class

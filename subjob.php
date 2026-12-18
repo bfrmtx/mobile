@@ -44,7 +44,7 @@ print_header("SUBJOBs / EDI");
       <div class="w3-full w3-container">
         <h3 class="w3-text-deep-orange">Main&nbsp;&nbsp;
           <?php echo $job->get_virtual_sampling_rate() . " Hz"; ?>
-          &nbsp;&nbsp;<a href="index.php" class="w3-text-black">Back to Jobs</a></h3>
+          &nbsp;&nbsp;<a href="index.php" class="w3-button w3-black w3-round" style="font-size:1.1em;padding:8px 16px;">Back to Jobs</a></h3>
         <table style="width:95%;border:1px solid black;border-collapse:collapse;border-spacing:5px;">
           <tr>
             <td align="center">
@@ -118,13 +118,13 @@ print_header("SUBJOBs / EDI");
             <input type="hidden" name="sender" value="joblist" />
             <input type="hidden" name="what" value="special" />
             <input type="hidden" name="value" value="-3" />
-            <button type="submit" class="w3-button w3-red w3-round" style="font-size:1.1em;padding:8px 24px;">Shut Down</button>
+            <button type="button" class="w3-button w3-red w3-round" style="font-size:1.1em;padding:8px 24px;" onclick="confirmPowerAction(this.form, 'Schedule a shutdown?');">Shut Down</button>
           </form>
           <form method="post" action="subjob.php" style="margin:0;">
             <input type="hidden" name="sender" value="joblist" />
             <input type="hidden" name="what" value="special" />
             <input type="hidden" name="value" value="-4" />
-            <button type="submit" class="w3-button w3-orange w3-round" style="font-size:1.1em;padding:8px 24px;">Reboot</button>
+            <button type="button" class="w3-button w3-orange w3-round" style="font-size:1.1em;padding:8px 24px;" onclick="confirmPowerAction(this.form, 'Schedule a reboot?');">Reboot</button>
           </form>
         </span>
       </div>
@@ -155,7 +155,32 @@ print_header("SUBJOBs / EDI");
     </div>
   </div>
 
+  <dialog id="power-action-dialog" class="w3-round" aria-labelledby="power-action-message">
+    <p id="power-action-message"></p>
+    <form method="dialog">
+      <button type="submit" value="cancel" class="w3-button w3-black w3-round" autofocus>Cancel</button>
+      <button type="submit" value="schedule" class="w3-button w3-red w3-round">Schedule</button>
+    </form>
+  </dialog>
+
   <script>
+    function confirmPowerAction(form, message) {
+      var dialog = document.getElementById('power-action-dialog');
+      if (typeof dialog.showModal !== 'function') {
+        alert('This browser does not support the confirmation dialog. No action was scheduled.');
+        return;
+      }
+
+      document.getElementById('power-action-message').textContent = message;
+      dialog.returnValue = 'cancel';
+      dialog.addEventListener('close', function() {
+        if (dialog.returnValue === 'schedule') {
+          form.submit();
+        }
+      }, {once: true});
+      dialog.showModal();
+    }
+
     (function() {
       var form = document.getElementById('station_id_form');
       var input = document.getElementById('station_id_input');
